@@ -1,0 +1,142 @@
+	\documentclass[12pt]{exam}
+	\usepackage[utf8]{inputenc}
+	\usepackage[portuguese,brazil]{babel}
+	\usepackage[margin=.65in]{geometry}
+	\usepackage{amsmath,amssymb}
+	\usepackage{multicol}
+	\usepackage{multirow}
+	\usepackage{float}
+	\usepackage{enumerate}
+	\usepackage{enumitem}
+	\usepackage{array}
+	\usepackage{graphicx}
+	\usepackage{listings}
+	\usepackage{circuitikz}    
+	\usepackage{xcolor}
+	\usepackage{tikz}
+	\usetikzlibrary{shapes.multipart, calc}
+	\usepackage{rotating}
+	\usepackage{caption}
+	%\usepackage[version=3]{mhchem}
+
+	\pointpoints{ponto}{pontos}
+	\hpword{Pontos:}
+	\vpword{Pontos}
+	\htword{Total}
+	\vtword{Total:}
+	\vsword{Resultado}
+
+	\definecolor{azul}{RGB}{0,32,96}
+	\definecolor{verde}{RGB}{0,132,124}
+	\definecolor{cinza}{RGB}{0,84,132}
+	%\definecolor{cinza2}{RGB}{218,220,216}
+	\definecolor{cinza2}{RGB}{132,134,136}
+	\definecolor{mygreen}{rgb}{0,0.6,0}
+	\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+	\definecolor{mymauve}{rgb}{0.58,0,0.82}
+	\newcommand*{\vttfamily}{%
+	\fontencoding{T1}\fontfamily{lmvtt}\selectfont
+	}
+	\lstdefinestyle{Cstyle}{%
+	language=C,numbers=left, keywordstyle=\color{mymauve}\vttfamily,commentstyle=\color{mygreen}\vttfamily,stringstyle=\color{blue},basicstyle=\scriptsize\vttfamily,numberstyle=\tiny\vttfamily,breaklines=true,stepnumber=1,tabsize=2,xleftmargin=\leftmarginii,escapechar=!,captionpos=b,morekeywords={include, printf,NULL},columns=flexible,escapeinside={(^}{^)},
+	frame=l,
+	framesep=2.5mm,
+	framexleftmargin=2.5mm,
+	fillcolor=\color{cinza2!50},
+	rulecolor=\color{ballblue},
+	rulecolor=\color{blue}
+	}
+
+	\lstnewenvironment{C}[1][]
+	{
+	\lstset{style=Cstyle,#1}
+	}
+	{}
+
+
+	\newcommand{\class}{Segurança da Informação}
+	\newcommand{\profname}{Gilmar Gomes do Nascimento}
+	\newcommand{\examnum}{Exercício - C}
+	\newcommand{\examdate}{\the\day/\the\month/\the\year}
+	\newcommand*{\oldneg}{\mathord{\nao}}
+	\pagestyle{headandfoot}
+	\runningheadrule
+	\firstpageheader{}{}{}
+	\runningheader{\class}{\examnum}{\examdate}
+	\runningfootrule
+	\firstpagefooter{}{}{}
+	\runningfooter{}{Página \thepage\ de \numpages}{}
+	%\pagestyle{foot}
+	%\lfoot{}
+	%\cfoot[]{Página \thepage\ de \numpages}
+	%\rfoot{}
+	%
+	%\runningfootrule
+	%\boxedpoints %\pointsinmargin
+	%\printanswers
+	%\SolutionEmphasis{\color{red}}
+	%\definecolor{SolutionBoxColor}{gray}{0.8}
+	%\renewcommand{\solutiontitle}{\noindent\textbf{Solução:}\enspace}
+	%\renewcommand{\solutiontitle}{\noindent\textbf{Solution:}\par\noindent}
+
+	\begin{document}
+
+	\noindent
+	\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+	\textbf{Disciplina:} \class &  \multicolumn{2}{c}{\multirow{4}{*}{
+	\includegraphics[scale=0.35]{logo.png}}}\\
+	\textbf{Prof.:} ~\profname \vspace{0.2in} && \\
+	\vspace{0.2in} \textbf{Nome:} \makebox[3in]{\hrulefill} \vspace{0.2in} &&\\
+	%\textbf{Matrícula:} \makebox[1.5in]{\hrulefill} \textbf{Nota:} \makebox[1in]{\hrulefill} &&\\ 
+	%\multicolumn{3}{c}{\textbf{{\examnum \hspace{3px} \examdate}}}\\
+	\multicolumn{3}{c}{}\\
+	\end{tabular*}\\
+	\rule[2ex]{\textwidth}{1.6pt}
+	\parskip=0.1in
+
+	%Este exame contêm \numpages\ páginas (incluindo esta capa) e \numquestions\ questões.\\
+	%Total de \numpoints~ pontos.
+
+	%\begin{center}
+	%Grade Table (for teacher use only)\\
+	%\addpoints
+	%\gradetable[v][questions]
+	%\end{center}
+
+	\noindent
+
+\begin{questions}
+	\question Diferencie ataques DoS (Denial of Service) de DDoS (Distributed Denial of Service).
+		\begin{solutionbox}{2in} \end{solutionbox}
+
+	\question O que é o bWAPP e qual é o seu diferencial em termos de quantidade de vulnerabilidades disponíveis para treinamento?
+		\begin{solutionbox}{2in} \end{solutionbox}
+
+	\question Descreva sobre \textit{Insecure Direct Object Reference} (IDOR).
+		\begin{solutionbox}{2in} \end{solutionbox}
+
+	\question Explique sobre as vulnerabilidades do tipo \textit{Broken Object Level Authorization} -- BOLA 
+		\begin{solutionbox}{2in} \end{solutionbox}
+
+	\question Explique o que é a flag \texttt{Secure} em cookies. Em que cenário a ausência dessa flag representa risco?
+		\begin{solutionbox}{1.7in} \end{solutionbox}
+
+	\question O que significa o princípio \textbf{Never Trust the Client} (nunca confie no cliente)? Dê um exemplo prático de falha causada pela violação desse princípio.
+		\begin{solutionbox}{1.7in} \end{solutionbox}
+
+	\question Explique o que é o padrão \textbf{FIDO2/WebAuthn}. Como ele se 
+	relaciona com Passkeys? Por que ele é considerado um avanço em relação às 
+	senhas tradicionais?
+		\begin{solutionbox}{1.7in} \end{solutionbox}
+
+	\question O que é o conceito de OSINT (Open Source Intelligence) e como ele pode ser usado tanto para defesa quanto para ataques?
+		\begin{solutionbox}{2.5in} \end{solutionbox}
+
+
+\question Explique com suas palavras por que foi utilizado uma máquina virtual (Virtual Box)? Descreva por que utilizado Kali Linux.
+\begin{solutionbox}{2.3in} \end{solutionbox}
+
+\question Detalhe quais softwares foram utilizados e por que? Explique a parte prática da disciplina
+\begin{solutionbox}{2in} \end{solutionbox}
+\end{questions}
+\end{document}

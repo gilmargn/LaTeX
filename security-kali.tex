@@ -1,0 +1,155 @@
+	\documentclass[12pt]{exam}
+	\usepackage[utf8]{inputenc}
+	\usepackage[portuguese,brazil]{babel}
+	\usepackage[margin=.65in]{geometry}
+	\usepackage{amsmath,amssymb}
+	\usepackage{multicol}
+	\usepackage{multirow}
+	\usepackage{float}
+	\usepackage{enumerate}
+	\usepackage{enumitem}
+	\usepackage{array}
+	\usepackage{graphicx}
+	\usepackage{listings}
+	\usepackage{circuitikz}    
+	\usepackage{xcolor}
+	\usepackage{tikz}
+	\usetikzlibrary{shapes.multipart, calc}
+	\usepackage{rotating}
+	\usepackage{caption}
+	%\usepackage[version=3]{mhchem}
+
+	\pointpoints{ponto}{pontos}
+	\hpword{Pontos:}
+	\vpword{Pontos}
+	\htword{Total}
+	\vtword{Total:}
+	\vsword{Resultado}
+
+	\definecolor{azul}{RGB}{0,32,96}
+	\definecolor{verde}{RGB}{0,132,124}
+	\definecolor{cinza}{RGB}{0,84,132}
+	%\definecolor{cinza2}{RGB}{218,220,216}
+	\definecolor{cinza2}{RGB}{132,134,136}
+	\definecolor{mygreen}{rgb}{0,0.6,0}
+	\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+	\definecolor{mymauve}{rgb}{0.58,0,0.82}
+	\newcommand*{\vttfamily}{%
+	\fontencoding{T1}\fontfamily{lmvtt}\selectfont
+	}
+	\lstdefinestyle{Cstyle}{%
+	language=C,numbers=left, keywordstyle=\color{mymauve}\vttfamily,commentstyle=\color{mygreen}\vttfamily,stringstyle=\color{blue},basicstyle=\scriptsize\vttfamily,numberstyle=\tiny\vttfamily,breaklines=true,stepnumber=1,tabsize=2,xleftmargin=\leftmarginii,escapechar=!,captionpos=b,morekeywords={include, printf,NULL},columns=flexible,escapeinside={(^}{^)},
+	frame=l,
+	framesep=2.5mm,
+	framexleftmargin=2.5mm,
+	fillcolor=\color{cinza2!50},
+	rulecolor=\color{ballblue},
+	rulecolor=\color{blue}
+	}
+
+	\lstnewenvironment{C}[1][]
+	{
+	\lstset{style=Cstyle,#1}
+	}
+	{}
+
+
+	\newcommand{\class}{Segurança da Informação}
+	\newcommand{\profname}{Gilmar Gomes do Nascimento}
+	\newcommand{\examnum}{Exercício Kali Linux}
+	\newcommand{\examdate}{\the\day/\the\month/\the\year}
+	\newcommand*{\oldneg}{\mathord{\nao}}
+	\pagestyle{headandfoot}
+	\runningheadrule
+	\firstpageheader{}{}{}
+	\runningheader{\class}{\examnum}{\examdate}
+	\runningfootrule
+	\firstpagefooter{}{}{}
+	\runningfooter{}{Página \thepage\ de \numpages}{}
+	%\pagestyle{foot}
+	%\lfoot{}
+	%\cfoot[]{Página \thepage\ de \numpages}
+	%\rfoot{}
+	%
+	%\runningfootrule
+	%\boxedpoints %\pointsinmargin
+	%\printanswers
+	%\SolutionEmphasis{\color{red}}
+	%\definecolor{SolutionBoxColor}{gray}{0.8}
+	%\renewcommand{\solutiontitle}{\noindent\textbf{Solução:}\enspace}
+	%\renewcommand{\solutiontitle}{\noindent\textbf{Solution:}\par\noindent}
+
+	\begin{document}
+
+	\noindent
+	\begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r @{\extracolsep{6pt}} l}
+	\textbf{Disciplina:} \class &  \multicolumn{2}{c}{\multirow{4}{*}{
+	\includegraphics[scale=0.35]{logo.png}}}\\
+	\textbf{Prof.:} ~\profname \vspace{0.2in} && \\
+	\vspace{0.2in} \textbf{Nome:} \makebox[3in]{\hrulefill} \vspace{0.2in} &&\\
+	%\textbf{Matrícula:} \makebox[1.5in]{\hrulefill} \textbf{Nota:} \makebox[1in]{\hrulefill} &&\\ 
+	%\multicolumn{3}{c}{\textbf{{\examnum \hspace{3px} \examdate}}}\\
+	\multicolumn{3}{c}{}\\
+	\end{tabular*}\\
+	\rule[2ex]{\textwidth}{1.6pt}
+	\parskip=0.1in
+
+	%Este exame contêm \numpages\ páginas (incluindo esta capa) e \numquestions\ questões.\\
+	%Total de \numpoints~ pontos.
+
+	%\begin{center}
+	%Grade Table (for teacher use only)\\
+	%\addpoints
+	%\gradetable[v][questions]
+	%\end{center}
+
+	\noindent
+
+\begin{questions}
+
+\question Qual é o nome da ferramenta que você pesquisou e em qual categoria do Kali ela se encaixa (ex.: Information Gathering, Web Application Analysis, Password Attacks, Wireless Attacks, Exploitation Tools)?
+	\begin{solutionbox}{1.7in} \end{solutionbox}
+
+\question Quem são os desenvolvedores ou a organização responsável pela ferramenta? (Cite o nome do projeto, pessoa ou empresa.)
+	\begin{solutionbox}{1.8in} \end{solutionbox}
+
+\question Qual é a licença de uso da ferramenta? Explique, em uma frase, o que essa licença permite e o que ela restringe.
+	\begin{solutionbox}{1.8in} \end{solutionbox}
+
+\question A ferramenta já vem instalada no Kali por padrão ou precisa ser instalada manualmente? Se precisar, qual é o comando de instalação (ex.: \texttt{sudo apt install ...})?
+	\begin{solutionbox}{1.5in} \end{solutionbox}
+
+\question A ferramenta possui site oficial, repositório no GitHub (ou GitLab) ou outro repositório de código? Informe o endereço e explique por que consultar essa fonte é importante antes de instalar ou usar a ferramenta.
+	\begin{solutionbox}{1.5in} \end{solutionbox}
+
+
+\question O que é o \textit{checksum} de um software? Para que ele serve no momento da instalação e por que compará-lo com o valor publicado pelo desenvolvedor é importante?
+	\begin{solutionbox}{1.5in} \end{solutionbox}
+
+\question Como você calcularia o checksum de um arquivo baixado no Kali Linux? Cite um comando (ex.: \texttt{sha256sum}) e explique como comparar o valor calculado com o publicado pelo desenvolvedor.
+	\begin{solutionbox}{1.9in} \end{solutionbox}
+
+\question Descreva, em poucas linhas, a função principal da ferramenta. O que ela faz e para que serve em um teste de segurança?
+	\begin{solutionbox}{1.7in} \end{solutionbox}
+
+\question Cite duas ações concretas que podem ser realizadas com a ferramenta (ex.: ``escanear portas de um host``, ``capturar pacotes de uma interface``). Se possível, inclua um comando ou exemplo de uso.
+	\begin{solutionbox}{1.7in} \end{solutionbox}
+
+\question A ferramenta é usada em qual etapa de um teste de penetração (ex.: reconhecimento, exploração, pós-exploração)? Justifique sua resposta.
+	\begin{solutionbox}{1.6in} \end{solutionbox}
+
+\question Como a ferramenta é atualizada no Kali Linux? Cite o comando ou o procedimento e explique por que manter as ferramentas atualizadas é importante para a segurança do próprio laboratório.
+	\begin{solutionbox}{1.5in} \end{solutionbox}
+
+\question Cite uma ferramenta similar (que faz algo parecido) e aponte uma diferença entre elas (ex.: licença, velocidade, interface, profundidade da análise).
+	\begin{solutionbox}{1.7in} \end{solutionbox}
+
+\question Qual é o principal risco ou cuidado ético ao usar essa ferramenta? (Pense em uso não autorizado, impacto no alvo, exposição de dados.)
+	\begin{solutionbox}{1.7in} \end{solutionbox}
+
+\question Se você fosse usar essa ferramenta em um laboratório controlado (como o DVWA ou uma VM vulnerável), qual seria o primeiro passo para garantir que o uso é seguro e autorizado?
+	\begin{solutionbox}{1.6in} \end{solutionbox}
+
+\end{questions}
+
+\end{document}
